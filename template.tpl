@@ -160,8 +160,19 @@ const injectScript = require('injectScript');
 const setDefaultConsentState = require('setDefaultConsentState');
 const encodeUriComponent = require('encodeUriComponent');
 const makeInteger = require('makeInteger');
+const createQueue = require('createQueue');
+const gtagSet = require('gtagSet');
 
 const waitMs = data.waitForUpdate ? makeInteger(data.waitForUpdate) : 500;
+
+// Google CMP Partner Developer ID (dNmRkMG).
+// Required by the CMP Partner Program audit — Google needs the id on the
+// dataLayer before the Consent Mode default command so that measurement
+// attribution reflects Cooqee. The id is hard-coded here (not customizable
+// by the customer) so every deployment of this template registers correctly.
+const dataLayerPush = createQueue('dataLayer');
+dataLayerPush({ developer_id: { dNmRkMG: true } });
+gtagSet({ developer_id: { dNmRkMG: true } });
 
 setDefaultConsentState({
   ad_storage: 'denied',
@@ -205,6 +216,43 @@ ___WEB_PERMISSIONS___
             "listItem": [
               { "type": 1, "string": "https://cooqee.com.tr/*" },
               { "type": 1, "string": "https://cdn.cooqee.com.tr/*" }
+            ]
+          }
+        }
+      ]
+    },
+    "clientAnnotations": {
+      "isEditedByUser": true
+    },
+    "isRequired": true
+  },
+  {
+    "instance": {
+      "key": {
+        "publicId": "access_globals",
+        "versionId": "1"
+      },
+      "param": [
+        {
+          "key": "keys",
+          "value": {
+            "type": 2,
+            "listItem": [
+              {
+                "type": 3,
+                "mapKey": [
+                  { "type": 1, "string": "key" },
+                  { "type": 1, "string": "read" },
+                  { "type": 1, "string": "write" },
+                  { "type": 1, "string": "execute" }
+                ],
+                "mapValue": [
+                  { "type": 1, "string": "dataLayer" },
+                  { "type": 8, "boolean": true },
+                  { "type": 8, "boolean": true },
+                  { "type": 8, "boolean": false }
+                ]
+              }
             ]
           }
         }
