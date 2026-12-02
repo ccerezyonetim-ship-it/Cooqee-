@@ -1,7 +1,7 @@
 homepage: "https://cooqee.com.tr"
 documentation: "https://github.com/ccerezyonetim-ship-it/Cooqee-/blob/main/README.md"
 versions:
-  - sha: 74ebecb514672548e6c919b28b4fa1cb107d9637
+  - sha: f79321da96ca388a5d0e6bb8e29577b0916c6e42
     changeNotes: Adds the Cooqee Google CMP Partner developer ID (dNmRkMG) to every dataLayer and gtag call, and a Regional Consent Defaults table so publishers can override the all-denied defaults per region with region-scoped setDefaultConsentState calls.
   - sha: 4f1bc51cbcca6946e3d7bdbde7538f039942a103
     changeNotes: Initial release. Cooqee CMP - KVKK/GDPR consent manager that sets Google Consent Mode v2 defaults to denied, loads the Cooqee banner, and publishes consent via Consent Mode v2, IAB TCF v2.2, Google Additional Consent v2, and IAB GPP.
