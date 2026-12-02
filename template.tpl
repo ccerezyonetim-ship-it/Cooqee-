@@ -129,6 +129,92 @@ ___TEMPLATE_PARAMETERS___
   },
   {
     "type": "GROUP",
+    "name": "regionalDefaultsGroup",
+    "displayName": "Regional Consent Defaults",
+    "groupStyle": "ZIPPY_CLOSED",
+    "subParams": [
+      {
+        "type": "PARAM_TABLE",
+        "name": "regionalDefaults",
+        "displayName": "Per-region overrides",
+        "paramTableColumns": [
+          {
+            "param": {
+              "type": "TEXT",
+              "name": "region",
+              "displayName": "Region (ISO 3166-1 alpha-2 country code or 'EEA')",
+              "simpleValueType": true,
+              "valueValidators": [ { "type": "NON_EMPTY" } ]
+            },
+            "isUnique": true
+          },
+          {
+            "param": {
+              "type": "SELECT",
+              "name": "adStorage",
+              "displayName": "ad_storage",
+              "macrosInSelect": false,
+              "selectItems": [
+                { "value": "denied",  "displayValue": "denied (default)" },
+                { "value": "granted", "displayValue": "granted" }
+              ],
+              "simpleValueType": true,
+              "defaultValue": "denied"
+            },
+            "isUnique": false
+          },
+          {
+            "param": {
+              "type": "SELECT",
+              "name": "analyticsStorage",
+              "displayName": "analytics_storage",
+              "macrosInSelect": false,
+              "selectItems": [
+                { "value": "denied",  "displayValue": "denied (default)" },
+                { "value": "granted", "displayValue": "granted" }
+              ],
+              "simpleValueType": true,
+              "defaultValue": "denied"
+            },
+            "isUnique": false
+          },
+          {
+            "param": {
+              "type": "SELECT",
+              "name": "adUserData",
+              "displayName": "ad_user_data",
+              "macrosInSelect": false,
+              "selectItems": [
+                { "value": "denied",  "displayValue": "denied (default)" },
+                { "value": "granted", "displayValue": "granted" }
+              ],
+              "simpleValueType": true,
+              "defaultValue": "denied"
+            },
+            "isUnique": false
+          },
+          {
+            "param": {
+              "type": "SELECT",
+              "name": "adPersonalization",
+              "displayName": "ad_personalization",
+              "macrosInSelect": false,
+              "selectItems": [
+                { "value": "denied",  "displayValue": "denied (default)" },
+                { "value": "granted", "displayValue": "granted" }
+              ],
+              "simpleValueType": true,
+              "defaultValue": "denied"
+            },
+            "isUnique": false
+          }
+        ],
+        "help": "Add a row per region where you want to override the default denied state. Example: {region: 'US', ad_storage: 'granted'} switches a US visitor into advanced mode. Rows for regions outside this table fall back to the global defaults (all denied)."
+      }
+    ]
+  },
+  {
+    "type": "GROUP",
     "name": "advancedGroup",
     "displayName": "Advanced",
     "groupStyle": "ZIPPY_CLOSED",
@@ -174,6 +260,7 @@ const dataLayerPush = createQueue('dataLayer');
 dataLayerPush({ developer_id: { dNmRkMG: true } });
 gtagSet({ developer_id: { dNmRkMG: true } });
 
+// Global defaults — fire once with no region, covering every visitor.
 setDefaultConsentState({
   ad_storage: 'denied',
   analytics_storage: 'denied',
@@ -184,6 +271,30 @@ setDefaultConsentState({
   security_storage: 'granted',
   wait_for_update: waitMs
 });
+
+// Regional overrides — Google's Consent Mode supports per-region defaults
+// via the `region` key on the default command. The CMP Partner audit
+// specifically requires that "defaults set by the template should be
+// customizable by region" (requirement iii.1). Customers add a row per
+// region in the Regional Consent Defaults table; we translate each row
+// into its own setDefaultConsentState call, scoped to that region.
+if (data.regionalDefaults && data.regionalDefaults.length) {
+  for (let i = 0; i < data.regionalDefaults.length; i++) {
+    const row = data.regionalDefaults[i];
+    if (!row || !row.region) continue;
+    setDefaultConsentState({
+      ad_storage: row.adStorage || 'denied',
+      analytics_storage: row.analyticsStorage || 'denied',
+      ad_user_data: row.adUserData || 'denied',
+      ad_personalization: row.adPersonalization || 'denied',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      wait_for_update: waitMs,
+      region: [row.region]
+    });
+  }
+}
 
 const scriptBase = data.scriptUrl || 'https://cooqee.com.tr/scripts/cooqee-banner.js';
 let scriptSrc = scriptBase;
