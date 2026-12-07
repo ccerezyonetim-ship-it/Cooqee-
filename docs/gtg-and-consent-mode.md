@@ -8,11 +8,11 @@ signal is detected.
 ## Reference
 
 - Google's official GTG documentation:
-  <https://support.google.com/tagmanager/answer/15161513>
+  <https://developers.google.com/tag-platform/tag-manager/gateway>
 - Google Consent Mode v2 reference:
   <https://developers.google.com/tag-platform/security/guides/consent>
 - Google's Universal + Consent (U+C) specification:
-  <https://developers.google.com/tag-platform/security/guides/consent-advanced>
+  <https://developers.google.com/tag-platform/security/concepts/consent-mode>
 
 ## What GTG is and why it matters for consent
 

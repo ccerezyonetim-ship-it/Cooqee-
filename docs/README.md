@@ -26,12 +26,12 @@ Program audit submission.
 ## Official Google documentation referenced by Cooqee
 
 - [Consent Mode v2 Developer Guide](https://developers.google.com/tag-platform/security/guides/consent)
-- [Consent Mode Advanced (U+C) Implementation](https://developers.google.com/tag-platform/security/guides/consent-advanced)
-- [Google Tag Gateway Overview](https://support.google.com/tagmanager/answer/15161513)
-- [GTM Community Template Gallery — Submission Guide](https://developers.google.com/tag-platform/tag-manager/templates/gallery-submission)
+- [Consent Mode — Basic and Advanced (U+C)](https://developers.google.com/tag-platform/security/concepts/consent-mode)
+- [Google Tag Gateway Overview](https://developers.google.com/tag-platform/tag-manager/gateway)
+- [GTM Community Template Gallery — Submission Guide](https://developers.google.com/tag-platform/tag-manager/templates/gallery)
 - [Google Business Privacy](https://business.safety.google/privacy/)
 - [IAB TCF v2.2 Policy](https://iabeurope.eu/tcf/)
-- [CMP Partner Program Overview](https://developers.google.com/tag-platform/security/guides/cmp-partner-program)
+- [CMP Partner Program Overview](https://cmppartnerprogram.withgoogle.com/)
 
 ## Support
 

@@ -8,7 +8,7 @@ end to end your banner will pass every Google CMP banner check.
 ## Reference
 
 - Google CMP Partner Program banner guidelines:
-  <https://developers.google.com/tag-platform/security/guides/cmp-partner-program>
+  <https://cmppartnerprogram.withgoogle.com/>
 - Google Business Privacy page (the mandatory link):
   <https://business.safety.google/privacy/>
 - Consent Mode v2 reference:

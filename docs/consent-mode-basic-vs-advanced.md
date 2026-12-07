@@ -21,7 +21,7 @@ tags behave while they are waiting for the visitor's decision.
 - Google Consent Mode overview:
   <https://developers.google.com/tag-platform/security/guides/consent>
 - Google Consent Mode advanced (U+C):
-  <https://developers.google.com/tag-platform/security/guides/consent-advanced>
+  <https://developers.google.com/tag-platform/security/concepts/consent-mode>
 - Google Tag Manager — Consent Mode template guide:
   <https://developers.google.com/tag-platform/tag-manager/templates/consent-apis>
 
